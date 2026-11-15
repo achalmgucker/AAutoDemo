@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">AAutoDemo</string>
+
+    <!-- Allgemein -->
+    <string name="not_available">nicht verfügbar</string>
+    <string name="no_value_yet">noch kein Messwert</string>
+    <string name="yes">ja</string>
+    <string name="no">nein</string>
+    <string name="unknown">unbekannt</string>
+    <string name="other">sonstige</string>
+    <string name="update_interval_hint">Aktualisierung alle 3 s</string>
+
+    <!-- Smartphone-UI -->
+    <string name="title_phone_sensors">Smartphone-Sensoren</string>
+    <string name="title_car_sensors">Android-Auto-Sensoren</string>
+    <string name="status_connected">Verbunden mit Android Auto</string>
+    <string name="status_not_connected">Keine Verbindung zu Android Auto</string>
+    <string name="car_session_hint">Öffne AAutoDemo auf dem Fahrzeugdisplay, um Fahrzeugdaten zu empfangen.</string>
+    <plurals name="sensor_count">
+        <item quantity="one">%1$d Sensor · %2$d mit Messwert</item>
+        <item quantity="other">%1$d Sensoren · %2$d mit Messwert</item>
+    </plurals>
+    <string name="label_vendor">Hersteller: %1$s</string>
+    <string name="label_type">Typ: %1$s</string>
+    <string name="permission_hint">Für Schrittzähler und Fahrzeugstandort werden Berechtigungen benötigt.</string>
+    <string name="permission_button">Berechtigungen erteilen</string>
+    <string name="empty_list">Keine Sensoren gefunden</string>
+
+    <!-- Fahrzeugdisplay -->
+    <string name="car_title">Fahrzeugsensoren</string>
+    <string name="car_group_summary" tools:ignore="PluralsCandidate">%1$d von %2$d Werten verfügbar</string>
+    <string name="car_group_title_paged">%1$s (%2$d/%3$d)</string>
+    <string name="car_next_page">Weitere Werte</string>
+    <string name="car_next_page_summary" tools:ignore="PluralsCandidate">Seite %1$d von %2$d</string>
+    <string name="car_location_permission">Standort erlauben</string>
+
+    <!-- Sensorgruppen (Fahrzeug) -->
+    <string name="group_vehicle">Fahrzeug</string>
+    <string name="group_energy">Energie</string>
+    <string name="group_driving">Fahrt</string>
+    <string name="group_ev">Elektro</string>
+    <string name="group_motion">Bewegungssensoren</string>
+    <string name="group_location">Standort</string>
+
+    <!-- Fahrzeugwerte -->
+    <string name="car_model_manufacturer">Hersteller</string>
+    <string name="car_model_name">Modell</string>
+    <string name="car_model_year">Baujahr</string>
+    <string name="car_fuel_types">Kraftstoffarten</string>
+    <string name="car_ev_connectors">Ladeanschlüsse</string>
+    <string name="car_dimensions">Außenabmessungen</string>
+    <string name="car_speed_raw">Geschwindigkeit (roh)</string>
+    <string name="car_speed_display">Geschwindigkeit (Anzeige)</string>
+    <string name="car_speed_unit">Einheit Geschwindigkeitsanzeige</string>
+    <string name="car_odometer">Kilometerstand</string>
+    <string name="car_odometer_unit">Einheit Kilometerzähler</string>
+    <string name="car_battery">Akkustand</string>
+    <string name="car_fuel">Tankfüllstand</string>
+    <string name="car_energy_low">Energiereserve erreicht</string>
+    <string name="car_range">Reichweite</string>
+    <string name="car_range_unit">Einheit Reichweite</string>
+    <string name="car_toll">Mautkarte</string>
+    <string name="car_ev_port_open">Ladeklappe offen</string>
+    <string name="car_ev_port_connected">Ladekabel verbunden</string>
+    <string name="car_accelerometer">Beschleunigungssensor</string>
+    <string name="car_gyroscope">Gyroskop</string>
+    <string name="car_compass">Kompass</string>
+    <string name="car_location">Standort (Fahrzeug)</string>
+
+    <!-- Mautkarte -->
+    <string name="toll_valid">gültig</string>
+    <string name="toll_invalid">ungültig</string>
+    <string name="toll_not_inserted">nicht eingesteckt</string>
+
+    <!-- Kraftstoffarten -->
+    <string name="fuel_unleaded">Benzin (bleifrei)</string>
+    <string name="fuel_leaded">Benzin (verbleit)</string>
+    <string name="fuel_diesel_1">Diesel 1</string>
+    <string name="fuel_diesel_2">Diesel 2</string>
+    <string name="fuel_biodiesel">Biodiesel</string>
+    <string name="fuel_e85">E85</string>
+    <string name="fuel_lpg">Autogas (LPG)</string>
+    <string name="fuel_cng">Erdgas (CNG)</string>
+    <string name="fuel_lng">Flüssigerdgas (LNG)</string>
+    <string name="fuel_electric">Elektro</string>
+    <string name="fuel_hydrogen">Wasserstoff</string>
+
+    <!-- Sensortypen (Smartphone) -->
+    <string name="sensor_accelerometer">Beschleunigungssensor</string>
+    <string name="sensor_accelerometer_uncalibrated">Beschleunigungssensor (unkalibriert)</string>
+    <string name="sensor_accelerometer_limited_axes">Beschleunigungssensor (eingeschränkte Achsen)</string>
+    <string name="sensor_accelerometer_limited_axes_uncalibrated">Beschleunigungssensor (eingeschränkte Achsen, unkalibriert)</string>
+    <string name="sensor_magnetic_field">Magnetfeldsensor</string>
+    <string name="sensor_magnetic_field_uncalibrated">Magnetfeldsensor (unkalibriert)</string>
+    <string name="sensor_orientation">Lagesensor (veraltet)</string>
+    <string name="sensor_gyroscope">Gyroskop</string>
+    <string name="sensor_gyroscope_uncalibrated">Gyroskop (unkalibriert)</string>
+    <string name="sensor_gyroscope_limited_axes">Gyroskop (eingeschränkte Achsen)</string>
+    <string name="sensor_gyroscope_limited_axes_uncalibrated">Gyroskop (eingeschränkte Achsen, unkalibriert)</string>
+    <string name="sensor_light">Lichtsensor</string>
+    <string name="sensor_pressure">Luftdrucksensor</string>
+    <string name="sensor_temperature">Temperatursensor (veraltet)</string>
+    <string name="sensor_ambient_temperature">Umgebungstemperatur</string>
+    <string name="sensor_proximity">Näherungssensor</string>
+    <string name="sensor_gravity">Schwerkraftsensor</string>
+    <string name="sensor_linear_acceleration">Lineare Beschleunigung</string>
+    <string name="sensor_rotation_vector">Rotationsvektor</string>
+    <string name="sensor_game_rotation_vector">Rotationsvektor (Spiele)</string>
+    <string name="sensor_geomagnetic_rotation_vector">Geomagnetischer Rotationsvektor</string>
+    <string name="sensor_relative_humidity">Relative Luftfeuchtigkeit</string>
+    <string name="sensor_significant_motion">Erhebliche Bewegung</string>
+    <string name="sensor_step_detector">Schritterkennung</string>
+    <string name="sensor_step_counter">Schrittzähler</string>
+    <string name="sensor_heart_rate">Herzfrequenz</string>
+    <string name="sensor_heart_beat">Herzschlag</string>
+    <string name="sensor_pose_6dof">Pose (6 Freiheitsgrade)</string>
+    <string name="sensor_stationary_detect">Stillstandserkennung</string>
+    <string name="sensor_motion_detect">Bewegungserkennung</string>
+    <string name="sensor_low_latency_offbody_detect">Ablageerkennung</string>
+    <string name="sensor_hinge_angle">Scharnierwinkel</string>
+    <string name="sensor_head_tracker">Kopf-Tracking</string>
+    <string name="sensor_heading">Kurs</string>
+</resources>
