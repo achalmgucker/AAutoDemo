@@ -64,6 +64,18 @@ class ValueFormatterTest {
     }
 
     @Test
+    fun `gps-koordinaten mit himmelsrichtung und genauigkeit`() {
+        assertEquals(
+            "48,49123° N, 9,21456° O (±5 m)",
+            ValueFormatter.formatCoordinates(48.491234, 9.214561, 4.6f, de),
+        )
+        assertEquals(
+            "33.86880° S, 151.20930° W",
+            ValueFormatter.formatCoordinates(-33.8688, -151.2093, null, us),
+        )
+    }
+
+    @Test
     fun `nachkommastellen werden begrenzt und sonderwerte bleiben lesbar`() {
         assertEquals("3", ValueFormatter.formatNumber(3.4f, -1, de))
         assertEquals("NaN", ValueFormatter.formatNumber(Float.NaN, 2, de))

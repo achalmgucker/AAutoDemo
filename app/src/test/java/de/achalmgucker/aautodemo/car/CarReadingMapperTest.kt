@@ -144,6 +144,8 @@ class CarReadingMapperTest {
         assertEquals(placeholders.size, placeholders.map { it.key }.toSet().size)
         assertTrue(placeholders.none { it.available })
         assertTrue(placeholders.all { it.group != null })
+        // Die Fahrzeugposition steht an erster Stelle.
+        assertEquals(CarReadingMapper.Keys.LOCATION, placeholders.first().key)
         // Jede Gruppe ist auf dem Fahrzeugdisplay vertreten.
         assertEquals(CarSensorGroup.entries.toSet(), placeholders.mapNotNull { it.group }.toSet())
     }

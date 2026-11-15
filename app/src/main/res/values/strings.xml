@@ -23,9 +23,13 @@
     </plurals>
     <string name="label_vendor">Hersteller: %1$s</string>
     <string name="label_type">Typ: %1$s</string>
-    <string name="permission_hint">Für Schrittzähler und Fahrzeugstandort werden Berechtigungen benötigt.</string>
+    <string name="permission_hint">Für GPS-Position und Schrittzähler werden Berechtigungen benötigt.</string>
     <string name="permission_button">Berechtigungen erteilen</string>
     <string name="empty_list">Keine Sensoren gefunden</string>
+
+    <!-- GPS-Position (Smartphone) -->
+    <string name="phone_location">GPS-Position (Smartphone)</string>
+    <string name="location_type">Standort · Provider %1$s</string>
 
     <!-- Fahrzeugdisplay -->
     <string name="car_title">Fahrzeugsensoren</string>
@@ -66,7 +70,7 @@
     <string name="car_accelerometer">Beschleunigungssensor</string>
     <string name="car_gyroscope">Gyroskop</string>
     <string name="car_compass">Kompass</string>
-    <string name="car_location">Standort (Fahrzeug)</string>
+    <string name="car_location">GPS-Position (Fahrzeug)</string>
 
     <!-- Mautkarte -->
     <string name="toll_valid">gültig</string>

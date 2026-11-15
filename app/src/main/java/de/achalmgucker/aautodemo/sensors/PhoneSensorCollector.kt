@@ -26,6 +26,8 @@ class PhoneSensorCollector(
     private val appContext = context.applicationContext
     private val sensorManager = appContext.getSystemService(SensorManager::class.java)
 
+    private val location = PhoneLocationSource(appContext, cache)
+
     private var thread: HandlerThread? = null
     private val keys = HashMap<Sensor, String>()
     private val triggerListeners = HashMap<Sensor, TriggerEventListener>()
@@ -51,12 +53,14 @@ class PhoneSensorCollector(
         val sensors = discover()
         keys.clear()
         // Erst Platzhalter anlegen, damit Liste und Reihenfolge feststehen.
+        // Die GPS-Position steht an erster Stelle.
         val readings = sensors.mapIndexed { index, sensor ->
             val key = "phone-$index-${sensor.type}"
             keys[sensor] = key
             initialReading(key, sensor)
         }
-        cache.replaceAll(readings)
+        cache.replaceAll(listOf(location.placeholder()) + readings)
+        location.start()
 
         sensors.forEach { sensor ->
             val registered = runCatching {
@@ -78,6 +82,7 @@ class PhoneSensorCollector(
     @Synchronized
     fun stop() {
         val handlerThread = thread ?: return
+        location.stop()
         sensorManager?.unregisterListener(eventListener)
         triggerListeners.forEach { (sensor, listener) ->
             sensorManager?.cancelTriggerSensor(listener, sensor)

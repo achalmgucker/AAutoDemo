@@ -41,6 +41,23 @@ object ValueFormatter {
         return withUnit(joined, unit)
     }
 
+    /**
+     * Formatiert GPS-Koordinaten (WGS84, Dezimalgrad), z. B. `48,49123° N, 9,21456° O (±5 m)`.
+     *
+     * @param accuracyMeters horizontale Genauigkeit, `null` = unbekannt
+     */
+    fun formatCoordinates(
+        latitude: Double,
+        longitude: Double,
+        accuracyMeters: Float?,
+        locale: Locale = Locale.getDefault(),
+    ): String {
+        val lat = String.format(locale, "%.5f° %s", kotlin.math.abs(latitude), if (latitude >= 0) "N" else "S")
+        val lon = String.format(locale, "%.5f° %s", kotlin.math.abs(longitude), if (longitude >= 0) "O" else "W")
+        val accuracy = accuracyMeters?.let { " (±${formatNumber(it, 0, locale)} m)" }.orEmpty()
+        return "$lat, $lon$accuracy"
+    }
+
     fun formatNumber(value: Float, decimals: Int, locale: Locale = Locale.getDefault()): String =
         if (value.isNaN() || value.isInfinite()) value.toString()
         else String.format(locale, "%.${decimals.coerceIn(0, 6)}f", value)

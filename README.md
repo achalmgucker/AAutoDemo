@@ -3,6 +3,10 @@
 Android-App (Kotlin, minSdk 33 / Android 13), die alle verfügbaren Sensoren ermittelt und
 ihre aktuellen Werte alle 3 Sekunden anzeigt:
 
+- **GPS-Position:** steht immer an erster Stelle der Liste. Ohne Android Auto ist es die Position
+  des Smartphones (`LocationManager`, bevorzugt Fused Provider, sonst GPS bzw. Netzwerk). Mit Android
+  Auto ist es die Fahrzeugposition (`CarSensors` → `CarHardwareLocation`). Format:
+  `48,49123° N, 9,21456° O (±5 m)`.
 - **Ohne Android Auto:** alle Sensoren des Smartphones (`SensorManager.getSensorList(Sensor.TYPE_ALL)`).
 - **Mit Android Auto:** alle Fahrzeugdaten, die Android Auto über den `CarHardwareManager`
   bereitstellt (`CarInfo`: Modell, Energieprofil, Außenabmessungen, Geschwindigkeit, Kilometerstand,
@@ -68,7 +72,8 @@ Android Studio öffnen und ausführen.
 
 ### Berechtigungen
 
-- `ACCESS_FINE_LOCATION` / `ACCESS_COARSE_LOCATION`: Fahrzeugstandort (`CarHardwareLocation`).
+- `ACCESS_FINE_LOCATION` / `ACCESS_COARSE_LOCATION`: GPS-Position des Smartphones und
+  Fahrzeugposition (`CarHardwareLocation`).
   Kann in der App oder auf dem Fahrzeugdisplay über „Standort erlauben“ angefordert werden.
   Der Dialog erscheint auf dem Smartphone.
 - `ACTIVITY_RECOGNITION`: Schrittzähler und Schritterkennung des Smartphones.

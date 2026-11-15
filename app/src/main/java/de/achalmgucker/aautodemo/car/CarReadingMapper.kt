@@ -73,6 +73,8 @@ class CarReadingMapper(
      * @param exteriorDimensionsSupported Car API Level ≥ 7
      */
     fun placeholders(exteriorDimensionsSupported: Boolean): List<SensorReading> = buildList {
+        // Fahrzeugposition zuerst, damit sie in der Smartphone-Liste oben steht.
+        add(location(CarHardwareLocation(CarValue(null, 0, CarValue.STATUS_UNKNOWN))))
         addAll(model(Model.Builder().build()))
         add(exteriorDimensions(if (exteriorDimensionsSupported) ExteriorDimensions() else null))
         addAll(energyProfile(EnergyProfile.Builder().build()))
@@ -84,7 +86,6 @@ class CarReadingMapper(
         add(accelerometer(Accelerometer(CarValue.UNKNOWN_FLOAT_LIST)))
         add(gyroscope(Gyroscope(CarValue.UNKNOWN_FLOAT_LIST)))
         add(compass(Compass(CarValue.UNKNOWN_FLOAT_LIST)))
-        add(location(CarHardwareLocation(CarValue(null, 0, CarValue.STATUS_UNKNOWN))))
     }
 
     // ---------------------------------------------------------------- CarInfo
@@ -196,15 +197,13 @@ class CarReadingMapper(
 
     // ---------------------------------------------------------------- Umrechnungen
 
-    fun formatLocation(location: Location): String {
-        val lat = String.format(locale, "%.5f", location.latitude)
-        val lon = String.format(locale, "%.5f", location.longitude)
-        return if (location.hasAccuracy()) {
-            "$lat, $lon (±${ValueFormatter.formatNumber(location.accuracy, 0, locale)} m)"
-        } else {
-            "$lat, $lon"
-        }
-    }
+    fun formatLocation(location: Location): String =
+        ValueFormatter.formatCoordinates(
+            location.latitude,
+            location.longitude,
+            if (location.hasAccuracy()) location.accuracy else null,
+            locale,
+        )
 
     fun yesNo(value: Boolean): String = str(if (value) R.string.yes else R.string.no)
 
