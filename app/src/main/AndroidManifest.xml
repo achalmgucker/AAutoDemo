@@ -14,6 +14,9 @@
     <!-- Schrittzähler/-erkennung des Smartphones - Laufzeitberechtigung. -->
     <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
 
+    <!-- Pflicht für Apps der Kategorie NAVIGATION (Navigations-Templates des Hosts). -->
+    <uses-permission android:name="androidx.car.app.NAVIGATION_TEMPLATES" />
+
     <application
         android:name=".AAutoDemoApp"
         android:icon="@mipmap/ic_launcher"
@@ -32,7 +35,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Android-Auto-Einstieg: Die App meldet sich als POI-App an.
+        <!-- Android-Auto-Einstieg: Die App meldet sich als Navigations-App an.
              Der Service muss exportiert sein; welche Hosts sich verbinden dürfen,
              prüft der HostValidator in AAutoDemoCarAppService. -->
         <service
@@ -41,7 +44,7 @@
             tools:ignore="ExportedService">
             <intent-filter>
                 <action android:name="androidx.car.app.CarAppService" />
-                <category android:name="androidx.car.app.category.POI" />
+                <category android:name="androidx.car.app.category.NAVIGATION" />
             </intent-filter>
         </service>
 

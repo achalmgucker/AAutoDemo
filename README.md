@@ -6,14 +6,15 @@ ihre aktuellen Werte alle 3 Sekunden anzeigt:
 - **GPS-Position:** steht immer an erster Stelle der Liste. Ohne Android Auto ist es die Position
   des Smartphones (`LocationManager`, bevorzugt Fused Provider, sonst GPS bzw. Netzwerk). Mit Android
   Auto ist es die Fahrzeugposition (`CarSensors` → `CarHardwareLocation`). Format:
-  `48,49123° N, 9,21456° O (±5 m)`.
+  `52,51627° N, 13,37770° O (±5 m)`.
 - **Ohne Android Auto:** alle Sensoren des Smartphones (`SensorManager.getSensorList(Sensor.TYPE_ALL)`).
 - **Mit Android Auto:** alle Fahrzeugdaten, die Android Auto über den `CarHardwareManager`
   bereitstellt (`CarInfo`: Modell, Energieprofil, Außenabmessungen, Geschwindigkeit, Kilometerstand,
   Energiestand, Mautkarte, EV-Status; `CarSensors`: Beschleunigung, Gyroskop, Kompass, Standort).
   Die Werte erscheinen auf dem Fahrzeugdisplay und in der Smartphone-App.
 
-Gegenüber Android Auto meldet sich die App als **POI-App** (`androidx.car.app.category.POI`).
+Gegenüber Android Auto meldet sich die App als **Navigations-App** (`androidx.car.app.category.NAVIGATION`,
+Berechtigung `androidx.car.app.NAVIGATION_TEMPLATES`).
 
 ## Technik
 
