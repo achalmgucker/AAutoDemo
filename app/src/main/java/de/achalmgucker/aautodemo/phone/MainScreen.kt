@@ -36,17 +36,18 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.achalmgucker.aautodemo.R
+import de.achalmgucker.aautodemo.car.CarSensorCollector
 import de.achalmgucker.aautodemo.data.SensorReading
 import de.achalmgucker.aautodemo.data.SensorRepository
 import de.achalmgucker.aautodemo.data.isProjectionConnected
 import de.achalmgucker.aautodemo.ui.ValueFormatter
 
-/** Laufzeitberechtigungen: Schrittzähler (Smartphone) und Fahrzeugstandort. */
-private val RUNTIME_PERMISSIONS = listOf(
-    Manifest.permission.ACTIVITY_RECOGNITION,
-    Manifest.permission.ACCESS_FINE_LOCATION,
-    Manifest.permission.ACCESS_COARSE_LOCATION,
-)
+/**
+ * Laufzeitberechtigungen: Schrittzähler (Smartphone) sowie Standort und Fahrzeugdaten
+ * (Geschwindigkeit, Kilometerstand, Energiestand) für Android Auto.
+ */
+private val RUNTIME_PERMISSIONS =
+    listOf(Manifest.permission.ACTIVITY_RECOGNITION) + CarSensorCollector.RUNTIME_PERMISSIONS
 
 private fun missingPermissions(context: Context): List<String> =
     RUNTIME_PERMISSIONS.filter {

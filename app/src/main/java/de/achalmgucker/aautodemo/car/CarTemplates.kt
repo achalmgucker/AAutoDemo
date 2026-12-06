@@ -51,15 +51,16 @@ abstract class RefreshingScreen(carContext: CarContext) : Screen(carContext) {
         carContext.getCarService(ConstraintManager::class.java)
             .getContentLimit(ConstraintManager.CONTENT_LIMIT_TYPE_LIST)
 
-    protected fun sensorIcon(): CarIcon =
-        CarIcon.Builder(IconCompat.createWithResource(carContext, R.drawable.ic_sensor)).build()
+    protected fun sensorIcon(): CarIcon = icon(R.drawable.ic_sensor)
 
     protected fun valueText(reading: SensorReading): String =
         ValueFormatter.format(reading) ?: carContext.getString(R.string.not_available)
 
     /**
      * Baut ein [ListTemplate]. Ab Car API 7 mit [Header], darunter mit den älteren
-     * Titel-/Header-Action-APIs. Zusatzaktionen landen in der ActionStrip.
+     * Titel-/Header-Action-APIs. Zusatzaktionen (max. 2, mit Icon) landen ab Car API 7 als
+     * End-Actions im Header – eine ActionStrip zeigt der Host neben einem Header nicht an –,
+     * darunter in der ActionStrip.
      */
     @Suppress("DEPRECATION")
     protected fun listTemplate(
@@ -70,17 +71,20 @@ abstract class RefreshingScreen(carContext: CarContext) : Screen(carContext) {
     ): Template {
         val builder = ListTemplate.Builder().setSingleList(list)
         if (carContext.carAppApiLevel >= CarAppApiLevels.LEVEL_7) {
-            builder.setHeader(
-                Header.Builder().setTitle(title).setStartHeaderAction(startAction).build()
-            )
+            val header = Header.Builder().setTitle(title).setStartHeaderAction(startAction)
+            actions.forEach { header.addEndHeaderAction(it) }
+            builder.setHeader(header.build())
         } else {
             builder.setTitle(title).setHeaderAction(startAction)
-        }
-        if (actions.isNotEmpty()) {
-            builder.setActionStrip(ActionStrip.Builder().apply { actions.forEach { addAction(it) } }.build())
+            if (actions.isNotEmpty()) {
+                builder.setActionStrip(ActionStrip.Builder().apply { actions.forEach { addAction(it) } }.build())
+            }
         }
         return builder.build()
     }
+
+    protected fun icon(resId: Int): CarIcon =
+        CarIcon.Builder(IconCompat.createWithResource(carContext, resId)).build()
 }
 
 /** Seitenaufteilung einer Liste, wenn das Listenlimit des Hosts überschritten wird. */

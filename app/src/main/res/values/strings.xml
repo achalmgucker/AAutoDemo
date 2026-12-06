@@ -23,7 +23,7 @@
     </plurals>
     <string name="label_vendor">Hersteller: %1$s</string>
     <string name="label_type">Typ: %1$s</string>
-    <string name="permission_hint">Für GPS-Position und Schrittzähler werden Berechtigungen benötigt.</string>
+    <string name="permission_hint">Für GPS-Position, Schrittzähler und Fahrzeugdaten (Geschwindigkeit, Kilometerstand, Energiestand) werden Berechtigungen benötigt.</string>
     <string name="permission_button">Berechtigungen erteilen</string>
     <string name="empty_list">Keine Sensoren gefunden</string>
 
@@ -37,7 +37,8 @@
     <string name="car_group_title_paged">%1$s (%2$d/%3$d)</string>
     <string name="car_next_page">Weitere Werte</string>
     <string name="car_next_page_summary" tools:ignore="PluralsCandidate">Seite %1$d von %2$d</string>
-    <string name="car_location_permission">Standort erlauben</string>
+    <string name="car_permissions">Berechtigungen</string>
+    <string name="car_permissions_rejected">Ohne Berechtigung bleiben einige Fahrzeugwerte „nicht verfügbar“.</string>
 
     <!-- Sensorgruppen (Fahrzeug) -->
     <string name="group_vehicle">Fahrzeug</string>

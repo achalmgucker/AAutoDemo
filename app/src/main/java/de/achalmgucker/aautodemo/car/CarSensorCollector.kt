@@ -52,6 +52,9 @@ class CarSensorCollector(
     private var started = false
     private var locationRegistered = false
 
+    /** Berechtigungen, die beim letzten [start] erteilt waren. */
+    private var grantedAtStart: Set<String> = emptySet()
+
     private val tollListener = OnCarDataAvailableListener<TollCard> { publish(mapper.tollCard(it)) }
     private val energyLevelListener =
         OnCarDataAvailableListener<EnergyLevel> { publish(mapper.energyLevel(it)) }
@@ -66,13 +69,31 @@ class CarSensorCollector(
     private val locationListener =
         OnCarDataAvailableListener<CarHardwareLocation> { publish(mapper.location(it)) }
 
-    fun hasLocationPermission(): Boolean =
-        ContextCompat.checkSelfPermission(carContext, Manifest.permission.ACCESS_FINE_LOCATION) ==
-            PackageManager.PERMISSION_GRANTED
+    fun hasLocationPermission(): Boolean = isGranted(Manifest.permission.ACCESS_FINE_LOCATION)
+
+    /** Laufzeitberechtigungen aus [RUNTIME_PERMISSIONS], die noch fehlen. */
+    fun missingPermissions(): List<String> = RUNTIME_PERMISSIONS.filterNot(::isGranted)
+
+    /**
+     * Meldet alle Listener neu an, wenn sich seit [start] Berechtigungen geändert haben.
+     * Der Host prüft die Berechtigung beim Anmelden; ein vorher abgelehnter Listener
+     * liefert sonst nie Werte, auch wenn die Berechtigung später erteilt wird.
+     */
+    fun refreshPermissions() {
+        if (!started) return
+        if (RUNTIME_PERMISSIONS.filter(::isGranted).toSet() != grantedAtStart) {
+            stop()
+            start()
+        }
+    }
+
+    private fun isGranted(permission: String): Boolean =
+        ContextCompat.checkSelfPermission(carContext, permission) == PackageManager.PERMISSION_GRANTED
 
     fun start() {
         if (started) return
         started = true
+        grantedAtStart = RUNTIME_PERMISSIONS.filter(::isGranted).toSet()
         cache.replaceAll(mapper.placeholders(exteriorDimensionsSupported))
 
         // Einmalige Abfragen
@@ -102,8 +123,8 @@ class CarSensorCollector(
         startLocation()
     }
 
-    /** (Erneut) Standort-Listener registrieren, z. B. nachdem die Berechtigung erteilt wurde. */
-    fun startLocation() {
+    /** Standort-Listener registrieren, sofern die Standortberechtigung erteilt ist. */
+    private fun startLocation() {
         if (!started || locationRegistered) return
         if (!hasLocationPermission()) {
             publish(mapper.locationUnavailable())
@@ -149,7 +170,19 @@ class CarSensorCollector(
             false
         }
 
-    private companion object {
-        const val TAG = "CarSensorCollector"
+    companion object {
+        private const val TAG = "CarSensorCollector"
+
+        /**
+         * Laufzeitberechtigungen für die Fahrzeugdaten. CAR_SPEED, CAR_MILEAGE und CAR_FUEL
+         * sind „dangerous“: Ohne Anfrage lehnt der Android-Auto-Host die Listener ab.
+         */
+        val RUNTIME_PERMISSIONS = listOf(
+            "com.google.android.gms.permission.CAR_SPEED",
+            "com.google.android.gms.permission.CAR_MILEAGE",
+            "com.google.android.gms.permission.CAR_FUEL",
+            Manifest.permission.ACCESS_FINE_LOCATION,
+            Manifest.permission.ACCESS_COARSE_LOCATION,
+        )
     }
 }

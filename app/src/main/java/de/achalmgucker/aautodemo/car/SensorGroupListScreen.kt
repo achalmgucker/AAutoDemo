@@ -1,6 +1,5 @@
 package de.achalmgucker.aautodemo.car
 
-import android.Manifest
 import androidx.car.app.CarContext
 import androidx.car.app.CarToast
 import androidx.car.app.model.Action
@@ -44,25 +43,20 @@ class SensorGroupListScreen(
             }
         }.build()
 
-        val actions = if (collector.hasLocationPermission()) emptyList() else listOf(locationPermissionAction())
+        val actions = if (collector.missingPermissions().isEmpty()) emptyList() else listOf(permissionAction())
         return listTemplate(carContext.getString(R.string.car_title), list, Action.APP_ICON, actions)
     }
 
-    /** Fordert die Standortberechtigung an (der Dialog erscheint auf dem Smartphone). */
-    private fun locationPermissionAction(): Action =
+    /** Fordert alle fehlenden Berechtigungen an (der Dialog erscheint auf dem Smartphone). */
+    private fun permissionAction(): Action =
         Action.Builder()
-            .setTitle(carContext.getString(R.string.car_location_permission))
+            .setTitle(carContext.getString(R.string.car_permissions))
+            .setIcon(icon(R.drawable.ic_permission))
             .setOnClickListener {
-                carContext.requestPermissions(
-                    listOf(
-                        Manifest.permission.ACCESS_FINE_LOCATION,
-                        Manifest.permission.ACCESS_COARSE_LOCATION,
-                    )
-                ) { granted, _ ->
-                    if (Manifest.permission.ACCESS_FINE_LOCATION in granted) {
-                        collector.startLocation()
-                    } else {
-                        CarToast.makeText(carContext, R.string.not_available, CarToast.LENGTH_SHORT).show()
+                carContext.requestPermissions(collector.missingPermissions()) { _, rejected ->
+                    collector.refreshPermissions()
+                    if (rejected.isNotEmpty()) {
+                        CarToast.makeText(carContext, R.string.car_permissions_rejected, CarToast.LENGTH_LONG).show()
                     }
                     invalidate()
                 }
