@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Datum** | 15.11.2026 |
-| **Projektverzeichnis** | `C:\Users\wolli\AndroidStudioProjects\AAutoDemo` |
+| **Projektverzeichnis** | `%USERPROFILE%\AndroidStudioProjects\AAutoDemo` |
 | **Werkzeug** | Claude Code (VS Code), Modell Claude Opus 5.5 |
 | **Ergebnis** | Baubares Android-Studio-Projekt; Build, Unit-Tests und Lint ohne Fehler |
 

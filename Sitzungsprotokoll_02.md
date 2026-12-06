@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Datum** | 15.11.2026 |
-| **Projektverzeichnis** | `C:\Users\wolli\AndroidStudioProjects\AAutoDemo` |
+| **Projektverzeichnis** | `%USERPROFILE%\AndroidStudioProjects\AAutoDemo` |
 | **Werkzeug** | Claude Code (VS Code), Modell Claude Opus 5.5 |
 | **Stand** | Aktualisierte Fassung von [Sitzungsprotokoll_01.md](Sitzungsprotokoll_01.md). Neu sind die Erweiterung um die GPS-Position und der Wortlaut aller Benutzerangaben. |
 | **Ergebnis** | Baubares Android-Studio-Projekt. Build, 32 Unit-Tests und Lint ohne Fehler. |
@@ -178,7 +178,7 @@ Artefakte, Probleme, Prüfergebnisse und offene Punkte.
     „GPS-Position (Fahrzeug)“ und steht ebenfalls an erster Stelle der Liste.
   - Auf dem Fahrzeugdisplay bleibt sie in der Gruppe „Standort“.
 - **Einheitliches Format:** Die neue Funktion `ValueFormatter.formatCoordinates()` formatiert
-  beide Positionen gleich, z. B. `48,49123° N, 9,21456° O (±5 m)`.
+  beide Positionen gleich, z. B. `52,51627° N, 13,37770° O (±5 m)`.
 - **Texte:** neue Strings `phone_location` und `location_type`; `car_location` und
   `permission_hint` angepasst.
 - **Tests:** ein neuer Test für das Koordinatenformat, außerdem eine Prüfung, dass die

@@ -42,7 +42,7 @@ object ValueFormatter {
     }
 
     /**
-     * Formatiert GPS-Koordinaten (WGS84, Dezimalgrad), z. B. `48,49123° N, 9,21456° O (±5 m)`.
+     * Formatiert GPS-Koordinaten (WGS84, Dezimalgrad), z. B. `52,51627° N, 13,37770° O (±5 m)`.
      *
      * @param accuracyMeters horizontale Genauigkeit, `null` = unbekannt
      */

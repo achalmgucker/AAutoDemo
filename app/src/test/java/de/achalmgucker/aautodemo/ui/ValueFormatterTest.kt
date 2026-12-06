@@ -66,8 +66,8 @@ class ValueFormatterTest {
     @Test
     fun `gps-koordinaten mit himmelsrichtung und genauigkeit`() {
         assertEquals(
-            "48,49123° N, 9,21456° O (±5 m)",
-            ValueFormatter.formatCoordinates(48.491234, 9.214561, 4.6f, de),
+            "52,51627° N, 13,37770° O (±5 m)",
+            ValueFormatter.formatCoordinates(52.516274, 13.377704, 4.6f, de),
         )
         assertEquals(
             "33.86880° S, 151.20930° W",
