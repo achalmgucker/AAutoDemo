@@ -17,6 +17,10 @@
     <!-- Pflicht für Apps der Kategorie NAVIGATION (Navigations-Templates des Hosts). -->
     <uses-permission android:name="androidx.car.app.NAVIGATION_TEMPLATES" />
 
+    <!-- Verlangt die Play Console für Navigations-Apps (Zugriff auf die Kartenfläche).
+         Die App zeichnet selbst keine Karte und nutzt die Fläche nicht. -->
+    <uses-permission android:name="androidx.car.app.ACCESS_SURFACE" />
+
     <application
         android:name=".AAutoDemoApp"
         android:icon="@mipmap/ic_launcher"

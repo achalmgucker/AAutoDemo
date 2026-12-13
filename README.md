@@ -14,7 +14,8 @@ ihre aktuellen Werte alle 3 Sekunden anzeigt:
   Die Werte erscheinen auf dem Fahrzeugdisplay und in der Smartphone-App.
 
 Gegenüber Android Auto meldet sich die App als **Navigations-App** (`androidx.car.app.category.NAVIGATION`,
-Berechtigung `androidx.car.app.NAVIGATION_TEMPLATES`).
+Berechtigungen `androidx.car.app.NAVIGATION_TEMPLATES` und `androidx.car.app.ACCESS_SURFACE`; die
+zweite verlangt die Play Console, die App zeichnet selbst keine Karte).
 
 ## Technik
 
