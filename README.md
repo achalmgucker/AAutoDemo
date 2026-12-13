@@ -21,7 +21,7 @@ zweite verlangt die Play Console, die App zeichnet selbst keine Karte).
 
 | Bereich        | Version / Bibliothek                                     |
 |----------------|----------------------------------------------------------|
-| Build          | Gradle 9.9.1 (Wrapper), AGP 9.5.1 (integriertes Kotlin), Version Catalog |
+| Build          | Gradle 9.9.1 (Wrapper), AGP 9.5.3 (integriertes Kotlin), Version Catalog |
 | Sprache        | Kotlin 2.4.21                                            |
 | SDK            | minSdk 33, compile-/targetSdk 37                         |
 | Smartphone-UI  | Jetpack Compose (BOM 2026.09.00), Material 3              |
