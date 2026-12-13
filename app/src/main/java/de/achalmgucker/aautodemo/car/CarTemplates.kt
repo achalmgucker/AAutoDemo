@@ -5,6 +5,7 @@ import androidx.car.app.Screen
 import androidx.car.app.constraints.ConstraintManager
 import androidx.car.app.model.Action
 import androidx.car.app.model.ActionStrip
+import androidx.car.app.model.CarColor
 import androidx.car.app.model.CarIcon
 import androidx.car.app.model.Header
 import androidx.car.app.model.ItemList
@@ -83,8 +84,11 @@ abstract class RefreshingScreen(carContext: CarContext) : Screen(carContext) {
         return builder.build()
     }
 
+    /** Einfarbiges Symbol; der Host färbt es passend zum Tag-/Nachtmodus ein. */
     protected fun icon(resId: Int): CarIcon =
-        CarIcon.Builder(IconCompat.createWithResource(carContext, resId)).build()
+        CarIcon.Builder(IconCompat.createWithResource(carContext, resId))
+            .setTint(CarColor.DEFAULT)
+            .build()
 }
 
 /** Seitenaufteilung einer Liste, wenn das Listenlimit des Hosts überschritten wird. */

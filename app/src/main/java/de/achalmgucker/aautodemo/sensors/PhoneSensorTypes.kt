@@ -3,6 +3,7 @@ package de.achalmgucker.aautodemo.sensors
 import android.hardware.Sensor
 import androidx.annotation.StringRes
 import de.achalmgucker.aautodemo.R
+import de.achalmgucker.aautodemo.ui.ValueFormatter
 
 /**
  * Anzeigeinformationen zu einem Sensortyp.
@@ -26,7 +27,7 @@ object PhoneSensorTypes {
     private val XYZ_BIAS = listOf("x", "y", "z", "Δx", "Δy", "Δz")
     private val XYZ_LIMITED = listOf("x", "y", "z", "x?", "y?", "z?")
     private val XYZ_LIMITED_UNCAL = listOf("x", "y", "z", "Δx", "Δy", "Δz", "x?", "y?", "z?")
-    private val ROTATION = listOf("x", "y", "z", "cos", "±")
+    private val ROTATION = listOf("x", "y", "z", "cos", ValueFormatter.ACCURACY_LABEL)
     private val ORIENTATION = listOf("Azimut", "Nick", "Roll")
     private val POSE = listOf("qx", "qy", "qz", "qw", "tx", "ty", "tz", "Δqx", "Δqy", "Δqz", "Δqw",
         "Δtx", "Δty", "Δtz", "seq")
@@ -83,7 +84,7 @@ object PhoneSensorTypes {
             SensorTypeInfo(R.string.sensor_low_latency_offbody_detect, decimals = 0),
         Sensor.TYPE_HINGE_ANGLE to SensorTypeInfo(R.string.sensor_hinge_angle, DEG, decimals = 0),
         Sensor.TYPE_HEAD_TRACKER to SensorTypeInfo(R.string.sensor_head_tracker, null, HEAD, 3),
-        Sensor.TYPE_HEADING to SensorTypeInfo(R.string.sensor_heading, DEG, listOf("Kurs", "±"), 1),
+        Sensor.TYPE_HEADING to SensorTypeInfo(R.string.sensor_heading, DEG, listOf("Kurs", ValueFormatter.ACCURACY_LABEL), 1),
     )
 
     /** Infos zum Typ oder `null` für unbekannte (z. B. herstellerspezifische) Typen. */

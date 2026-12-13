@@ -52,6 +52,19 @@ class ValueFormatterTest {
     }
 
     @Test
+    fun `unbekannte genauigkeit wird weggelassen`() {
+        val labels = listOf("x", "cos", "±")
+        assertEquals("x=-0,5  cos=0,7", ValueFormatter.formatValues(listOf(-0.5f, 0.7f, -1f), null, labels, 1, de))
+    }
+
+    @Test
+    fun `bekannte genauigkeit wird angezeigt`() {
+        val labels = listOf("Kurs", "±")
+        assertEquals("Kurs=90,0  ±=5,0 °", ValueFormatter.formatValues(listOf(90f, 5f), "°", labels, 1, de))
+        assertEquals("Kurs=90,0  ±=0,0 °", ValueFormatter.formatValues(listOf(90f, 0f), "°", labels, 1, de))
+    }
+
+    @Test
     fun `text hat vorrang und bekommt einheit`() {
         assertEquals("gültig", ValueFormatter.format(reading(listOf(1f), text = "gültig"), de))
         assertEquals("abc km", ValueFormatter.format(reading(text = "abc", unit = "km"), de))
