@@ -92,7 +92,8 @@ Sensoren, für die eine Berechtigung fehlt (z. B. Herzfrequenz), erscheinen als 
    (bzw. die Android-Auto-App). Dort ganz unten zehnmal auf *Version* tippen und den Dialog bestätigen.
 3. **Unbekannte Quellen zulassen:** Im Überlaufmenü (⋮) *Entwicklereinstellungen* öffnen und
    *Unbekannte Quellen* aktivieren. Ohne diese Einstellung zeigt Android Auto nicht über den
-   Play Store installierte Apps nicht an.
+   Play Store installierte Apps nicht an. Für die DHU reicht das aus, für ein echtes Fahrzeug
+   nicht (siehe [Test im Fahrzeug](#test-im-fahrzeug)).
 4. **Head-Unit-Server starten:** Im Überlaufmenü (⋮) der Android-Auto-Einstellungen
    *Server für Infotainmentsystem starten* wählen.
 5. **Port weiterleiten** (Smartphone per USB verbunden, USB-Debugging an):
@@ -114,14 +115,56 @@ Sensoren, für die eine Berechtigung fehlt (z. B. Herzfrequenz), erscheinen als 
 > Verlässliche Werte gibt es nur in einem echten Fahrzeug. Auch dort hängt der Umfang von
 > Fahrzeug und Android-Auto-Version ab.
 
+## Test im Fahrzeug
+
+**„Unbekannte Quellen“ reicht im echten Fahrzeug nicht aus.** Beim Verbinden fragt Android Auto den
+Play Store, ob ein Konto auf dem Smartphone die App dort bezogen hat. Ist das nicht der Fall
+(Installation per ADB oder Android Studio), fehlt AAutoDemo im Launcher des Fahrzeugs. Beobachtet
+am 13.12.2026 mit einem Audi und Android Auto 18.3:
+
+```
+Finsky:        PlayGearheadService de.achalmgucker.aautodemo, app owners empty
+CAR.VALIDATOR: Package DENIED; failed all other checks [de.achalmgucker.aautodemo]
+```
+
+Direkt nach einem DHU-Test kann die App im Fahrzeug trotzdem einmal erscheinen, vermutlich weil
+Android Auto die zuletzt benutzte Navigations-App wiederherstellt. Nach einem App-Wechsel oder bei
+der nächsten Verbindung ist sie wieder weg.
+
+Meldungen prüfen (Smartphone nach der Fahrt ohne Neustart anschließen):
+
+```bash
+adb logcat -d | grep -E "CAR.VALIDATOR|PlayGearheadService"
+```
+
+Der Logpuffer ist klein. Vor der Fahrt `adb logcat -G 16M` ausführen (gilt bis zum Neustart).
+
+### Installation über den internen Test
+
+Damit der Play Store das Konto als Besitzer der App kennt, wird sie über den internen Test der
+Play Console installiert. Im Fahrzeug ist dieser Weg noch nicht erprobt.
+
+1. `versionCode` in `app/build.gradle.kts` bei jedem weiteren Upload erhöhen.
+2. In Android Studio *Build → Generate Signed App Bundle or APK → Android App Bundle* wählen und
+   mit dem eigenen Schlüssel die Variante *release* bauen.
+3. In der Play Console die App anlegen und unter *Erweiterte Einstellungen → Formfaktoren*
+   Android Auto hinzufügen.
+4. Das Bundle (`.aab`) unter *Interner Test* hochladen und das Google-Konto des Smartphones als
+   Tester eintragen.
+5. Die Debug-Version deinstallieren (andere Signatur), dann die App über den Testlink aus dem
+   Play Store installieren.
+6. Die Berechtigungen in der App neu erteilen und das Smartphone mit dem Fahrzeug verbinden.
+
+`./gradlew bundleRelease` baut nur ein unsigniertes Bundle
+(`app/build/outputs/bundle/release/app-release.aab`). Es eignet sich zur Kontrolle, nicht zum Upload.
+
 ## Veröffentlichung
 
 Debug-Builds akzeptieren jeden Host (`HostValidator.ALLOW_ALL_HOSTS_VALIDATOR`).
 Release-Builds akzeptieren nur die Hosts aus `res/values/hosts_allowlist.xml`.
 
-POI-Apps müssen für eine Veröffentlichung im Play Store die
+Für eine öffentliche Veröffentlichung im Play Store müssen Auto-Apps die
 [Qualitätsrichtlinien für Android-Apps im Auto](https://developer.android.com/docs/quality-guidelines/car-app-quality)
-erfüllen. Google prüft das beim Review. Insbesondere muss eine POI-App tatsächlich Orte
-(Points of Interest) anbieten. Eine reine Sensoranzeige wie diese Demo würde vermutlich
-abgelehnt. Sie eignet sich daher nur für Entwicklung und Test, etwa über interne Test-Tracks
-mit „Unbekannte Quellen“.
+erfüllen. Google prüft das beim Review. AAutoDemo meldet sich als Navigations-App an, bietet aber
+keine Navigation. Eine reine Sensoranzeige würde deshalb vermutlich abgelehnt. Die App eignet sich
+daher nur für Entwicklung und Test, im Fahrzeug über den internen Test.
